@@ -11,7 +11,7 @@ class DbException extends RuntimeException {
 
 	public static function fromException(PDOException $e): static {
 		$result = new static($e->getMessage(), 0, $e);
-		$result->errorInfo = $e->errorInfo;
+		$result->errorInfo = $e->errorInfo ?? [];
 		return $result;
 	}
 
